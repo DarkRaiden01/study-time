@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study-Life Balancer - Optimize Your Study Schedule</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">📚 Study-Life Balancer</div>
+                <div class="nav-menu">
+                    <button id="navHome" class="nav-link active" onclick="showPage('home')">Home</button>
+                    <button id="navLogin" class="nav-link" onclick="showPage('login')">Login</button>
+                    <button id="navSignup" class="nav-link" onclick="showPage('signup')" style="display: none;">Sign Up</button>
+                    <button id="navDashboard" class="nav-link" onclick="showPage('dashboard')" style="display: none;">Dashboard</button>
+                    <button id="navSchedule" class="nav-link" onclick="showPage('schedule')" style="display: none;">Schedule</button>
+                    <button id="navActivityLog" class="nav-link" onclick="showPage('activitylog')" style="display: none;">Activity Log</button>
+                    <button id="navQuiz" class="nav-link" onclick="showPage('quiz')" style="display: none;">Quiz</button>
+                    <button id="navTodos" class="nav-link" onclick="showPage('todos')" style="display: none;">✓ To-Do List</button>
+                    <button id="navSubjects" class="nav-link" onclick="showPage('subjects')" style="display: none;">📊 Subjects</button>
+                    <button id="navChatbot" class="nav-link" onclick="showPage('chatbot')" style="display: none;">🤖 Chatbot</button>
+                    <button id="navRewards" class="nav-link" onclick="showPage('rewards')" style="display: none;">🏆 Rewards</button>
+                    <button id="navProfile" class="nav-link" onclick="showPage('profile')" style="display: none;">Profile</button>
+                    <button id="navLogout" class="nav-link" onclick="logout()" style="display: none;">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Burnout Alert Banner -->
+        <div id="burnoutAlert" class="burnout-alert hidden" onclick="dismissBurnout()">
+            <span>⚠️ Burnout Alert: You've been studying for a long time. Take a break and exercise!</span>
+            <button class="close-btn">✕</button>
+        </div>
+
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>🎯 Study-Life Balancer</h1>
+                    <p>Achieve academic excellence while maintaining your physical and mental health</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="showPage('signup')">Get Started</button>
+                        <button class="btn btn-secondary" onclick="showPage('login')">Login</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="features">
+                <div class="features-container">
+                    <div class="feature-card">
+                        <div class="feature-icon">⏰</div>
+                        <h3>Smart Schedule Generator</h3>
+                        <p>AI-powered schedules personalized to your current mood and energy levels</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Subject Assessment</h3>
+                        <p>Take quick NCERT-based tests and identify weak, normal, and strong subjects. Reallocate study time based on data, not guesswork!</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🧠</div>
+                        <h3>Wellness Quiz</h3>
+                        <p>Learn about effective study techniques and exercise benefits</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🏆</div>
+                        <h3>Achievement Rewards</h3>
+                        <p>Earn badges, streaks, and rewards for maintaining healthy habits</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Sign Up Page -->
+        <div id="signup" class="page">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-decor">
+                        <div class="brand">📚</div>
+                        <h2>Create your account</h2>
+                        <p class="muted">Join Study-Life Balancer to balance work, study and wellness.</p>
+                    </div>
+
+                    <form id="signupForm" class="auth-form" onsubmit="handleSignup(event)">
+                        <div class="input-group">
+                            <span class="input-icon">👤</span>
+                            <input type="text" id="signupName" required placeholder="Full name (e.g., John Doe)">
+                        </div>
+                        <div class="input-group">
+                            <span class="input-icon">📧</span>
+                            <input type="email" id="signupEmail" required placeholder="Email address">
+                        </div>
+                        <div class="input-group">
+                            <span class="input-icon">🔒</span>
+                            <input type="password" id="signupPassword" required placeholder="Password">
+                            <button type="button" class="password-toggle" onclick="togglePassword('signupPassword')">👁️</button>
+                        </div>
+                        <div class="input-group">
+                            <span class="input-icon">🔒</span>
+                            <input type="password" id="signupConfirm" required placeholder="Confirm password">
+                            <button type="button" class="password-toggle" onclick="togglePassword('signupConfirm')">👁️</button>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary full-width">Create Account</button>
+
+                        <div class="auth-alt">Already have an account? <a href="#" onclick="showPage('login'); return false;">Sign in</a></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Page -->
+        <div id="login" class="page">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-decor">
+                        <div class="brand">📚</div>
+                        <h2>Welcome back</h2>
+                        <p class="muted">Sign in to continue to Study-Life Balancer</p>
+                    </div>
+
+                    <form id="loginForm" class="auth-form" onsubmit="handleLogin(event)">
+                        <div class="input-group">
+                            <span class="input-icon">📧</span>
+                            <input type="email" id="loginEmail" required placeholder="Email address">
+                        </div>
+                        <div class="input-group">
+                            <span class="input-icon">🔒</span>
+                            <input type="password" id="loginPassword" required placeholder="Password">
+                            <button type="button" class="password-toggle" onclick="togglePassword('loginPassword')">👁️</button>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary full-width">Sign in</button>
+
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.75rem;">
+                            <button type="button" class="btn btn-secondary" onclick="showPage('signup')">Create account</button>
+                            <a href="#" onclick="showPage('signup'); return false;" style="color:var(--primary-color); font-weight:600;">Forgot password?</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboard" class="page">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h2>Welcome, <span id="dashboardUserName"></span>! <span id="moodEmoji"></span></h2>
+                    <p>Your Study-Life Balance Overview</p>
+                </div>
+
+                <!-- Welcome / Recall Banner -->
+                <div id="welcomeBanner" style="display:none; margin-bottom:1rem;">
+                    <!-- Filled dynamically by app.js -->
+                </div>
+
+                <!-- Motivational Message (shown after welcome banner auto-hides) -->
+                <div id="motivationalMessage" style="display:none; margin-bottom:1rem;">
+                    <!-- Filled dynamically by app.js -->
+                </div>
+
+                <!-- Data Inspector (hidden by default) -->
+                <div style="text-align:right; margin-bottom:0.5rem;">
+                    <button class="btn btn-sm" onclick="toggleDataInspector()">Toggle Data Inspector</button>
+                </div>
+                <div id="dataInspector" style="display:none; background:#f8fafc; border:1px solid #e6eef7; padding:0.75rem; border-radius:6px; max-height:320px; overflow:auto; font-family:monospace; font-size:0.9rem;"></div>
+
+                <!-- Streak & Rewards Banner -->
+                <div class="streak-banner">
+                    <div class="streak-item">
+                        <span class="streak-icon">🔥</span>
+                        <div class="streak-info">
+                            <div class="streak-label">Current Streak</div>
+                            <div class="streak-value" id="currentStreak">0 days</div>
+                        </div>
+                    </div>
+                    <div class="streak-item">
+                        <span class="streak-icon">⭐</span>
+                        <div class="streak-info">
+                            <div class="streak-label">Total Points</div>
+                            <div class="streak-value" id="totalPoints">0</div>
+                        </div>
+                    </div>
+                    <div class="streak-item">
+                        <span class="streak-icon">🏆</span>
+                        <div class="streak-info">
+                            <div class="streak-label">Achievements</div>
+                            <div class="streak-value" id="achievementCount">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Checkpoints: shows progress through point-based milestones -->
+                <div id="checkpointsContainer" class="checkpoints-container" style="margin:1rem 0;"></div>
+
+                <!-- Subject Assessment Status -->
+                <div id="subjectAssessmentWidget" class="subject-assessment-widget" style="margin-bottom: 2rem; background: linear-gradient(135deg, #f0f4ff 0%, #faf5ff 100%); padding: 1.5rem; border-radius: 8px; border-left: 4px solid #667eea;"></div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📚</div>
+                        <div class="stat-content">
+                            <h3>Total Study Hours</h3>
+                            <p class="stat-value" id="totalStudyHours">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🏃</div>
+                        <div class="stat-content">
+                            <h3>Total Exercise Time</h3>
+                            <p class="stat-value" id="totalExerciseTime">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">😌</div>
+                        <div class="stat-content">
+                            <h3>Total Break Time</h3>
+                            <p class="stat-value" id="totalBreakTime">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🧠</div>
+                        <div class="stat-content">
+                            <h3>Quiz Score</h3>
+                            <p class="stat-value" id="quizScore">0%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Health Status -->
+                <div class="health-status">
+                    <h3>📊 Health Status</h3>
+                    <div id="healthIndicator" class="health-indicator"></div>
+                </div>
+
+                <div class="charts-section">
+                    <div class="chart-container">
+                        <h3>Productivity vs Wellness Balance</h3>
+                        <canvas id="balanceChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Weekly Activity Breakdown</h3>
+                        <canvas id="activityChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Quiz Performance</h3>
+                        <canvas id="quizChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="activity-section">
+                    <h3>📅 Today's Activities</h3>
+                    <div id="todayActivities" class="activity-list"></div>
+                    <button class="btn btn-primary" onclick="showPage('schedule')">Generate New Schedule</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Schedule Generator Page -->
+        <div id="schedule" class="page">
+            <div class="container">
+                <h2>⏰ Smart Routine Generator</h2>
+                <p class="section-subtitle">Create an optimized study schedule personalized to your mood</p>
+
+                <div class="schedule-container">
+                    <div class="form-section">
+                        <h3>Schedule Configuration</h3>
+                        
+                        <!-- Mood Selection -->
+                        <div class="mood-selector">
+                            <label>How are you feeling today?</label>
+                            <div class="mood-buttons">
+                                <button type="button" class="mood-btn" data-mood="happy" onclick="selectMood('happy')" title="Energetic and focused">😊 Happy</button>
+                                <button type="button" class="mood-btn" data-mood="neutral" onclick="selectMood('neutral')" title="Normal mood">😐 Neutral</button>
+                                <button type="button" class="mood-btn" data-mood="stressed" onclick="selectMood('stressed')" title="Feeling overwhelmed">😰 Stressed</button>
+                                <button type="button" class="mood-btn" data-mood="tired" onclick="selectMood('tired')" title="Low energy">😴 Tired</button>
+                            </div>
+                            <input type="hidden" id="selectedMood" value="">
+                        </div>
+
+                        <form id="scheduleForm" onsubmit="generateSchedule(event)">
+                            <div class="form-group">
+                                <label for="subjects">Subjects (comma-separated)</label>
+                                <input type="text" id="subjects" required placeholder="Math, Physics, Chemistry, English">
+                            </div>
+                            <div class="form-group">
+                                <label for="availableTime">Total Available Study Time (minutes)</label>
+                                <input type="number" id="availableTime" required min="30" placeholder="240" value="240">
+                            </div>
+                            <div class="form-group">
+                                <label for="studyBlockDuration">Study Block Duration (minutes)</label>
+                                <input type="number" id="studyBlockDuration" required min="15" max="60" value="45">
+                            </div>
+                            <div class="form-group">
+                                <label for="breakDuration">Break Duration (minutes)</label>
+                                <input type="number" id="breakDuration" required min="5" max="30" value="10">
+                            </div>
+                            <button type="submit" class="btn btn-primary full-width">Generate Schedule</button>
+                        </form>
+                    </div>
+
+                    <div class="schedule-output" id="scheduleOutput"></div>
+                    <!-- Calendar: Cancel Days -->
+                    <div class="calendar-panel" id="calendarPanel">
+                        <div class="calendar-header">
+                            <button class="btn btn-sm" id="prevMonthBtn" onclick="prevCalendarMonth()">◀</button>
+                            <div class="calendar-title" id="calendarTitle"></div>
+                            <button class="btn btn-sm" id="nextMonthBtn" onclick="nextCalendarMonth()">▶</button>
+                        </div>
+                        <div class="calendar-legend">
+                            <span class="legend-item"><span class="legend-box available"></span> Available</span>
+                            <span class="legend-item"><span class="legend-box cancelled"></span> Cancelled</span>
+                        </div>
+                        <div id="calendar" class="calendar"></div>
+                        <div style="margin-top:0.75rem; display:flex; gap:0.5rem;">
+                            <button class="btn btn-danger" onclick="clearCancelledDays()">Clear Cancelled Days</button>
+                            <button class="btn" onclick="exportCancelledDays()">Export Cancelled</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity Log Page -->
+        <div id="activitylog" class="page">
+            <div class="container">
+                <h2>📝 Activity Log & Analysis</h2>
+                <p class="section-subtitle">Track and log your study sessions and exercises</p>
+
+                <div class="activity-log-section">
+                    <div class="log-form">
+                        <h3>Log Activity</h3>
+                        <form id="activityForm" onsubmit="logActivity(event)">
+                            <div class="form-group">
+                                <label for="activityType">Activity Type</label>
+                                <select id="activityType" required>
+                                    <option value="">Select Activity Type</option>
+                                    <option value="study">📚 Study</option>
+                                    <option value="exercise">🏃 Exercise</option>
+                                    <option value="break">😌 Break/Rest</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="activitySubject">Subject/Activity Name</label>
+                                <input type="text" id="activitySubject" required placeholder="e.g., Math, Running, Meditation">
+                            </div>
+                            <div class="form-group">
+                                <label for="activityDuration">Duration (minutes)</label>
+                                <input type="number" id="activityDuration" required min="1" placeholder="45">
+                            </div>
+                            <div class="form-group">
+                                <label for="activityDate">Date</label>
+                                <input type="date" id="activityDate" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary full-width">Log Activity</button>
+                        </form>
+                    </div>
+
+                    <div class="log-list">
+                        <h3>Your Activities</h3>
+                        <div id="activityListContainer" class="activity-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Page -->
+        <div id="quiz" class="page">
+            <div class="container">
+                <h2>🧠 Wellness & Habits Quiz</h2>
+                <p class="section-subtitle">Test your knowledge about study techniques and exercise benefits</p>
+
+                <div class="quiz-container" id="quizContainer"></div>
+            </div>
+        </div>
+
+        <!-- Rewards Page -->
+        <div id="rewards" class="page">
+            <div class="container">
+                <h2>🏆 Achievements & Rewards</h2>
+                <p class="section-subtitle">View your badges, streaks, and achievements</p>
+
+                <div class="rewards-section">
+                    <!-- Achievement Badges -->
+                    <div class="badges-section">
+                        <h3>🎖️ Achievement Badges</h3>
+                        <div class="badges-grid" id="badgesGrid"></div>
+                    </div>
+
+                    <!-- Reward Tiers -->
+                    <div class="tiers-section">
+                        <h3>📈 Reward Tiers</h3>
+                        <div class="tiers-grid" id="tiersGrid"></div>
+                    </div>
+
+                    <!-- Streak History -->
+                    <div class="streak-history">
+                        <h3>🔥 Streak History</h3>
+                        <div id="streakHistory" class="history-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- To-Do List Page -->
+        <div id="todos" class="page">
+            <div class="container">
+                <h2>✓ My To-Do List</h2>
+                <p class="section-subtitle">Create and complete tasks to earn points and stay on track</p>
+
+                <div class="todos-section">
+                    <div class="todo-form">
+                        <h3>Create New Task</h3>
+                        <form id="todoForm" onsubmit="createTodo(event)">
+                            <div class="form-group">
+                                <label for="todoTitle">Task Title</label>
+                                <input type="text" id="todoTitle" required placeholder="e.g., Complete Math assignment">
+                            </div>
+                            <div class="form-group">
+                                <label for="todoCategory">Category</label>
+                                <select id="todoCategory" required>
+                                    <option value="">Select Category</option>
+                                    <option value="study">📚 Study</option>
+                                    <option value="exercise">🏃 Exercise</option>
+                                    <option value="wellness">🧘 Wellness</option>
+                                    <option value="other">📝 Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="todoPriority">Priority</label>
+                                <select id="todoPriority" required>
+                                    <option value="low">Low</option>
+                                    <option value="medium">Medium</option>
+                                    <option value="high">High</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="todoDueDate">Due Date</label>
+                                <input type="date" id="todoDueDate" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary full-width">Create Task</button>
+                        </form>
+                    </div>
+
+                    <div class="todo-list">
+                        <h3>Your Tasks</h3>
+                        <div id="todoListContainer" class="todos-grid"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subject Assessment Page -->
+        <div id="subjects" class="page">
+            <div class="container">
+                <h2>📊 Subject Assessment</h2>
+                <p class="section-subtitle">Take short NCERT-based tests to identify your weak and strong subjects. Use these insights to reallocate your study time wisely!</p>
+
+                <div class="assessment-guide" style="background: linear-gradient(135deg, #f0f4ff 0%, #faf5ff 100%); padding: 1.5rem; border-radius: 8px; border-left: 4px solid #667eea; margin-bottom: 2rem;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                        <div>
+                            <div style="font-size: 2rem; font-weight: 700; color: #10b981;">📉</div>
+                            <div style="font-weight: 600; color: #1f2937; margin: 0.5rem 0;">Weak (< 60%)</div>
+                            <div style="color: #6b7280; font-size: 0.9rem;">Needs more focus. Allocate 40-50% of study time here</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 2rem; font-weight: 700; color: #f59e0b;">📊</div>
+                            <div style="font-weight: 600; color: #1f2937; margin: 0.5rem 0;">Normal (60-80%)</div>
+                            <div style="color: #6b7280; font-size: 0.9rem;">Solid foundation. Allocate 30-35% of study time</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 2rem; font-weight: 700; color: #06b6d4;">📈</div>
+                            <div style="font-weight: 600; color: #1f2937; margin: 0.5rem 0;">Strong (> 80%)</div>
+                            <div style="color: #6b7280; font-size: 0.9rem;">Well prepared. Allocate 15-20% for maintenance</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="subjectsContent" class="subjects-content">
+                    <!-- Filled by app.js -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Chatbot Page -->
+        <div id="chatbot" class="page">
+            <div class="container">
+                <h2>🤖 Study Assistant Chatbot</h2>
+                <p class="section-subtitle">Get instant help with study tips, scheduling, and motivation</p>
+
+                <div class="chatbot-container">
+                    <div class="chat-messages" id="chatMessages"></div>
+                    <div class="chat-input-area">
+                        <form id="chatForm" onsubmit="sendChatMessage(event)">
+                            <div style="display: flex; gap: 0.5rem;">
+                                <input type="text" id="chatInput" placeholder="Ask me about study tips, schedules, weak subjects..." required style="flex: 1; padding: 0.75rem; border: 1px solid #e5e7eb; border-radius: 4px; font-size: 0.95rem;">
+                                <button type="submit" class="btn btn-primary" style="padding: 0.75rem 1.5rem;">Send</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profile" class="page">
+            <div class="container">
+                <h2>👤 Your Profile</h2>
+                <div class="profile-section">
+                    <div class="profile-info">
+                        <div class="profile-field">
+                            <label>Name</label>
+                            <p id="profileName"></p>
+                        </div>
+                        <div class="profile-field">
+                            <label>Email</label>
+                            <p id="profileEmail"></p>
+                        </div>
+                        <div class="profile-field">
+                            <label>Member Since</label>
+                            <p id="profileMemberSince"></p>
+                        </div>
+                        <div class="profile-field">
+                            <label>Total Score Points</label>
+                            <p id="profilePoints" class="score-value">0</p>
+                        </div>
+                        <div class="profile-field">
+                            <label>Current Streak</label>
+                            <p id="profileStreak" class="score-value">0 🔥</p>
+                        </div>
+                    </div>
+                    <div class="profile-stats">
+                        <h3>📊 Overall Statistics</h3>
+                        <div id="profileStats" class="stats-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overload Notification Button (fixed bottom-right) -->
+    <div id="overloadNotification" class="overload-notification" title="Check overload status">
+        <button id="overloadBtn" class="btn" onclick="checkOverload(true)">⚠️ Check Overload</button>
+        <div id="overloadBadge" class="overload-badge" style="display:none;">!</div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
